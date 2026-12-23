@@ -819,7 +819,7 @@ async function ytdlpJson(target, options = {}) {
 
 async function ytdlpJsonRaw(target, { flatPlaylist = false, playlistEnd = null, format = 'bestaudio[acodec=opus]/bestaudio/best', timeoutMs = CONFIG.ytdlpTimeoutMs } = {}) {
   if (!YTDLP_BIN) {
-    throw new Error('yt-dlp binary not found on server. Upload yt-dlp_linux or yt-dlp_musllinux next to index.js.');
+    throw new Error("yt-dlp binary not found. Run npm start to download it automatically, or install yt-dlp and set YTDLP_PATH.");
   }
 
   const attempts = [
@@ -3179,7 +3179,7 @@ function attachClientEvents(client, hasMessageContent) {
     console.log('====================================================');
     if (!YTDLP_BIN) {
       const asset = process.platform === 'win32' ? 'yt-dlp.exe' : isMuslLinux() ? 'yt-dlp_musllinux' : process.arch === 'arm64' ? 'yt-dlp_linux_aarch64' : 'yt-dlp_linux';
-      console.warn(`[WARN] Download yt-dlp next to index.js:\n  curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/${asset} -o ./${asset} && chmod +x ./${asset}`);
+      console.warn('[WARN] yt-dlp is missing. Restart with npm start to run the automatic downloader, or install it manually and set YTDLP_PATH.');
     }
     c.user.setActivity(`/play • ${CONFIG.defaultPrefix}help`, { type: ActivityType.Listening });
     try { await registerSlashCommands(c); } catch (err) { console.error('[CMD] Registration error:', err.message); }

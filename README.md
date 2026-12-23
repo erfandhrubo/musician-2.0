@@ -23,7 +23,7 @@ A multi-source Discord music bot. Search by **song name** or provide a supported
 - Node.js **22.12.0 or newer**.
 - A Discord application/bot token.
 - FFmpeg (the project includes `ffmpeg-static` as a dependency).
-- Linux x86-64 for the included `yt-dlp_linux` binary. On another OS/architecture, install yt-dlp separately and set `YTDLP_PATH`.
+- The startup script automatically downloads the matching yt-dlp release for Linux x86-64, Linux ARM64, Linux musl, or Windows. The host must allow outbound HTTPS access to GitHub Releases. If downloads are blocked, install yt-dlp manually and set `YTDLP_PATH`.
 
 ## Setup
 
@@ -31,7 +31,7 @@ A multi-source Discord music bot. Search by **song name** or provide a supported
 2. Enable the bot's required permissions and invite it with `bot` and `applications.commands` scopes. Grant Connect, Speak, View Channels, Send Messages, Embed Links, Read Message History, and Use Application Commands as needed.
 3. Copy `.env.example` to `.env`.
 4. Fill in `DISCORD_TOKEN` and `CLIENT_ID`. Set `GUILD_ID` if you want commands registered to one test server first.
-5. Install dependencies and start the bot:
+5. Install dependencies and start the bot. The start command downloads the matching yt-dlp binary automatically if it is missing:
 
    ```bash
    npm install
@@ -47,7 +47,7 @@ Never commit `.env` or share your bot token. If a token is exposed, reset it imm
 - Upload or clone the repository.
 - Use Node.js 22.12+.
 - Run `npm install`, then `npm start`.
-- Ensure `yt-dlp_linux` remains executable and is placed beside `index.js`.
+- On first startup, `scripts/download-ytdlp.js` downloads the appropriate yt-dlp binary from the official yt-dlp GitHub Releases and makes it executable. No large binary needs to be uploaded to this repository.
 - Add environment variables in the host's environment/settings panel. Hosting providers may impose sleep, CPU, memory, or process limits; 24/7 voice mode does not prevent the hosting service itself from stopping the process.
 
 ## Commands

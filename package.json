@@ -4,7 +4,7 @@
   "description": "Musician 2.0 \u2014 multi-source Discord music bot with search, links, playlists, filters, and 24/7 voice mode.",
   "main": "index.js",
   "scripts": {
-    "start": "MALLOC_ARENA_MAX=2 node --max-old-space-size=192 --max-semi-space-size=2 index.js"
+    "start": "node scripts/download-ytdlp.js && MALLOC_ARENA_MAX=2 node --max-old-space-size=192 --max-semi-space-size=2 index.js"
   },
   "engines": {
     "node": ">=22.12.0"
