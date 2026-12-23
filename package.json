@@ -1,0 +1,25 @@
+{
+  "name": "musician-2-discord-music-bot",
+  "version": "2.0.0",
+  "description": "Musician 2.0 \u2014 multi-source Discord music bot with search, links, playlists, filters, and 24/7 voice mode.",
+  "main": "index.js",
+  "scripts": {
+    "start": "MALLOC_ARENA_MAX=2 node --max-old-space-size=192 --max-semi-space-size=2 index.js"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@discordjs/voice": "^0.19.2",
+    "@noble/ciphers": "^1.0.0",
+    "discord.js": "^14.28.0",
+    "ffmpeg-static": "^5.3.0",
+    "prism-media": "^1.3.5"
+  },
+  "optionalDependencies": {
+    "@discordjs/opus": "^0.11.0"
+  },
+  "allowScripts": {
+    "ffmpeg-static": true
+  }
+}
